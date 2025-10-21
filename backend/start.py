@@ -30,6 +30,10 @@ if __name__ == "__main__":
     reload = os.getenv("RELOAD", "false").lower() == "true"
     log_level = os.getenv("LOG_LEVEL", "info")
     
+    # For Render deployment, disable reload in production
+    if os.getenv("RENDER"):
+        reload = False
+    
     uvicorn.run(
         "main:app",
         host=host,
